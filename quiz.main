@@ -19,9 +19,10 @@
       max-width: 800px;
       margin: auto;
       background: #fff;
-      padding: 180px;
+      padding: 130px;
       border-radius: 8px;
     }
+    /* Responsive Design */
     @media (max-width: 600px) {
       h1 { font-size: 1.5em; }
     }
@@ -66,7 +67,7 @@
   </div>
 
   <script>
-  
+    // Quiz Questions
     const quizData = [
       { question: "What does CSS stand for?", options: ["Cascading Style Sheets", "Creative Style System", "Computer Styling Syntax"], answer: "Cascading Style Sheets" },
       { question: "Which HTML tag is used to create a hyperlink?", options: ["<link>", "<a>", "<href>"], answer: "<a>" },
@@ -94,7 +95,7 @@
       const correct = quizData[currentQuestion].answer;
       const result = document.getElementById('result');
       if (selected === correct) {
-        result.textContent = "Correct!;
+        result.textContent = "Correct!";
         result.style.color = "green";
       } else {
         result.textContent = "Oops! Try again.";
@@ -107,7 +108,10 @@
       loadQuestion();
     }
 
+    // Initialize first question
     loadQuestion();
+
+    // Fetch Data from API
     async function getJoke() {
       const response = await fetch("https://official-joke-api.appspot.com/random_joke");
       const data = await response.json();
